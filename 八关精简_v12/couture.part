@@ -1,0 +1,83 @@
+function finishGown(p,x,i,c){
+ const hem=.202+.009*i
+ for(const [h,r,k] of [[hem+.019,.243,.006],[hem+.049,.239,.003],[.724,.135,.005]]){
+  const pts=[]
+  for(let j=0;j<=72;j++){
+   const a=j*tau/72,b=sin(12*a+.47*i+(.795-h)*.71),f=r*(1+.067*b+.017*cos(24*a))
+   pts.push([x+sin(a)*f,h+.008*b,cos(a)*f*.639])
+  }
+  p.tube(0xffe3b2,satin,k,pts,5)
+ }
+ for(const s of [-1,1]){
+  p.tube(cream,knit,.012,[[x,.766,.137],[x+s*.049,.784,.153],[x+s*.066,.756,.161,.019],[x+s*.049,.729,.159],[x,.757,.14]])
+  p.rod(cream,knit,.009,[x,.75,.14],[x+s*.034,.663,.122],[x+s*.056,.644,.11])
+ }
+}
+function finishRail(p,first,x,i){
+ const trim=[0xea7291,0xe5be8b,0x64bbac,0xf7a95b,0xde8ae3][i]
+ const off=.015*(2-i),bottom=.458+.023*(i%3)
+ if(i===0){
+  for(const s of [-1,1]){
+   p.box(nickel,steel,x+.065*s,1.144,.06,.021,.061,.021)
+   for(let j=0;j<2;j++)p.rod(trim,fabric,.003,[x-.089,.472+.021*j,.047*s],[x,.469+.021*j,.094*s],[x+.089,.468+.021*j,.048*s])
+  }
+ }else for(const face of [-1,1]){
+  // Both sides of each collar are sewn; the trolley can spin in a collision.
+  const y=i===1?1.18:1.145
+  if(i===1){
+   for(let j=-6;j<=6;j++)p.rod(0xfce4ba,knit,.004,[x+.012*j,y-.088,face*.091*cos(j*.098)],[x+.011*j,y,face*.086*cos(j*.101)])
+  }else{
+   for(const s of [-1,1]){
+    const end=x+.078*s
+    p.tube(trim,knit,.011,[[x+s*.031,y+.009,.045*face],[end,y-.031,.086*face,.031],[x+s*.039,y-.117,.107*face,.027],[x,y-.084,.093*face,.006]],9)
+    p.tube(0xffefcc,knit,.003,[[end,y-.043,.113*face],[x+s*.036,y-.133,.129*face],[x,y-.089,.104*face]],5)
+   }
+   for(let j=0;j<5;j++)p.ball(0xffc67b,gold,x+off*j/5,.965-j*.096,.1*face,.011,.012,.006,8)
+   if(i===4){
+    p.rod(0x5e2e21,wood,.002,[x+.037,1.061,.118*face],[x-.029,.93,.115*face])
+    p.box(cream,fabric,x-.029,.901,.115*face,.052,.082,.006)
+    p.box(oak,wood,x-.029,.912,.12*face,.029,.007,.004)
+   }
+  }
+  const pts=[]
+  for(let a=0;a<=16;a++){
+   const u=a*PI/16
+   pts.push([x+off+.096*cos(u),bottom+.029+.008*cos(6*u+i),face*.083*sin(u)*(1+.09*sin(6*u+i))])
+  }
+  p.tube(trim,knit,.006,pts,6)
+ }
+ if(i===4){
+  for(const face of [1])for(const s of [-1,1]){
+   p.form(0x82369b,knit,x,0,0,[[.615,.037,.048,s*.127,.009*face],[.644,.046,.056,s*.132,.009*face],[.701,.052,.055,s*.136,.014*face],[.947,.044,.057,s*.117,.009*face],[1.079,.057,.068,s*.094,.008*face],[1.14,.023,.028,s*.067,.004*face]],16)
+   p.form(trim,knit,x,0,0,[[.593,.049,.058,s*.131,.012*face],[.606,.057,.065,s*.131,.012*face],[.674,.056,.067,s*.131,.013*face],[.679,.048,.063,s*.131,.013*face]],14)
+  }
+ }
+ const angle=[-.38,-.23,.05,.32,.21][i]
+ for(let j=first;j<p.p.length;j+=3){
+  const [X,Y,Z]=[p.p[j]-x,p.p[j+1],p.p[j+2]]
+  if(Y>1.211)continue
+  const sleeve=Math.max(0,Math.min(1,(1.2-Y)*3))
+  const shrink=i===4?1.025:1-.18*sleeve
+  const lean=[.006,-.038,-.072,-.109,-.195][i]*Math.min(1,sleeve*3.6)
+  p.p[j]=x+X*shrink*cos(angle)-Z*.72*sin(angle)
+  p.p[j+1]+=[.025,-.032,.006,.013,-.03][i]*sleeve
+  p.p[j+2]=X*shrink*sin(angle)+Z*.72*cos(angle)+lean
+ }
+}
+
+function folded(p){
+ for(const s of [-1,1]){
+  const x=.158*s
+  for(let j=0;j<(s===1?4:3);j++){
+   const y=.283+.042*j,z=.019*cos(j*6.4+s)
+   const c=[0xcfc8ad,0x813657,0xd69046,0x175a5c,0xd5ab92,0x7c6aaa][j+1+s]
+   p.box(c,knit,x+.007*sin(j*4.),y,z,.294,.044,.436,.018)
+   for(const q of [-1,1]){
+    p.box(c,fabric,x,y-.001,z+q*.218,.241,.023,.016,.006)
+    p.box(cream,knit,x+.097*s,y+.004,z+q*.227,.023,.008,.003)
+   }
+  }
+  p.rod(nickel,steel,.012,[s*.429,.31,-.292],[s*.429,.31,.292])
+  p.rod(nickel,steel,.011,[s*.429,.314,-.23],[s*.429,.447,.0])
+ }
+}

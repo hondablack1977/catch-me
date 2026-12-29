@@ -1,0 +1,96 @@
+export function posts(g,type,a,b){
+ if(!['rail','atrium','wall'].includes(type))return
+ art(()=>{
+  const m=g.children.find(o=>o.material?.vertexColors)
+  if(!m)return
+  const p=new Pattern(),t=type==='wall',h=t?3.47:1.096
+  if(t){
+   const n=Math.max(1,Math.round(a/3.6)),w=a/n
+   for(const s of sides)for(let j=0;j<n;j++){
+    const x=w*(j+.5)-a/2
+    for(const f of [-1,0,1]){
+     const v=x+w*f*.285
+     displayCase(p,v,s,b/2,w*.255,j*3+f+1)
+     p.box(0xd18b48,steel,v,.992,s*(b/2+.098),w*.273,.047,.057)
+     p.box(0xffda97,6,v,2.875,s*(b/2+.104),w*.244,.063,.022)
+    }
+    for(let k=0;k<4;k++){
+     const u=x+w*(k-1.5)*.285
+     p.box(0x274f5c,steel,u,2.041,s*(b/2+.088),.033,2.098,.111)
+     for(const y of [1.086,2.738])p.box(brass,gold,u,y,s*(b/2+.13),.061,.069,.029)
+    }
+   }
+  }
+  for(const s of sides){
+   const z=s*(b/2+.006)
+   for(const y of [.083,h-.126,h-.04])p.box(t?walnut:nickel,steel,0,y,z,a,.036,.027)
+   for(let i=0,n=Math.max(1,Math.round(a/1.56));i<=n;i++){
+    const x=a*(i/n-.5)
+    p.box(t?walnut:iron,steel,x,h*.5,z,.044,h,.028)
+    for(const y of [.111,h-.117])p.box(brass,gold,x,y,z,.084,.078,.053)
+   }
+  }
+  const slot=m.material;combined(m,p);m.material=slot
+ })
+}
+export function stairs(g,w,d,step){
+ art(()=>{
+  const m=g.children.find(o=>o.material?.vertexColors)
+  if(!m)return
+  const p=new Pattern()
+  if(step){
+   for(let i=-4;i<=4;i++)p.box(iron,steel,i*.039,.017,0,.012,.004,d-.042)
+   for(const s of sides)p.box(brass,gold,0,.018,s*3.171,w,.004,.04)
+  }else{
+   for(let j=-26;j<=26;j++){
+    p.box(0xad9168,steel,w*j/54,.004,3.45,.016,.009,6.85)
+    p.box(0xffedd0,steel,w*j/54,.004,-3.46,.012,.009,6.84)
+   }
+   for(const s of sides){
+    p.box(nickel,steel,0,.005,s*6.966,w,.013,.056)
+    p.box(brass,gold,0,.004,s*.065,w,.01,.048)
+   }
+  }
+  const slot=m.material;combined(m,p);m.material=slot
+ })
+}
+
+// Shallow relief behind the existing shop mullions. One mesh per original wall batch.
+function displayCase(p,x,s,face,w,i){
+ const box=(c,k,X,y,Z,W,H,D)=>p.box(c,k,x+X*w,y,s*(face+Z),W*w,H,D,.002)
+ const hues=[0xc2473f,0xe79e39,0x2a8797,0xdb682e,0x485489,0xb94369]
+ for(let r=0;r<2;r++){
+  const y=1.095+r*.86,ink=hues[(i+r)%6]
+  box(0x573528,wood,0,y,.11,.968,.061,.037)
+  box(0xffc36d,6,0,y+.025,.129,.913,.016,.005)
+  if((i+2*r)%4===1){
+   // Wheels and cabin of the miniature vehicle relief.
+   box(ink,wood,0,y+.242,.109,.714,.211,.032)
+   box(0xffe3a8,wood,.067,y+.421,.111,.39,.163,.024)
+   for(const q of sides){
+    box(0x355064,steel,.067+q*.086,y+.429,.127,.141,.112,.01)
+    p.ball(0x222238,steel,x+w*.222*q,y+.112,s*(face+.124),w*.094,.092,.014,10)
+    p.ball(brass,gold,x+w*.222*q,y+.112,s*(face+.134),w*.041,.042,.006,8)
+   }
+   continue
+  }
+  if((i+2*r)%4===3){
+   for(let j=-1;j<=1;j++){
+    const a=x+j*w*.209,h=y+.227+cos(j*2.41)*.066
+    p.ball(hues[(i+j+r+6)%6],wood,a,h,s*(face+.115),w*.109,.149,.021,10)
+    p.ball(cream,steel,a,h+.049,s*(face+.134),w*.069,.046,.009,7)
+    box(0x592f36,wood,j*.209,h-.117,.132,.181,.021,.009)
+   }
+   continue
+  }
+  box(ink,wood,0,y+.252,.108,.44,.358,.026)
+  box(0xe6c997,steel,0,y+.493,.11,.481,.203,.027)
+  box(0x112b39,steel,0,y+.501,.126,.36,.106,.012)
+  for(const q of sides){
+   box(0x8bfff4,6,.096*q,y+.515,.134,.051,.037,.005)
+   box(ink,steel,.292*q,y+.286,.109,.112,.234,.026)
+   box(0x2a323d,steel,.133*q,y+.08,.112,.12,.094,.033)
+  }
+  box(0xffdc98,6,0,y+.289,.126,.211,.031,.004)
+ }
+}

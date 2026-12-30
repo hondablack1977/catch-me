@@ -63,7 +63,67 @@ body{margin:0;background:#fff1d8}
 </div>
 <script>(()=>{
 'use strict'
-const assets={"shared":[{"key":"corgi","url":"assets/corgi-19148bf2e06ff2fa.bin","sha":"19148bf2e06ff2fa1e0444f359c7e038cdbd95bb1f4b0e75f3c9e760108aaaf2","bytes":2914183,"gzip":true,"crc":1922840070,"group":"models","mime":"model/gltf-binary"},{"key":"cat","url":"assets/cat-6f6937df1d1e6e3f.bin","sha":"6f6937df1d1e6e3f95c07957b4488e9492fed7783827e6e06dca84fa8e193a94","bytes":3758146,"gzip":true,"crc":3469145918,"group":"models","mime":"model/gltf-binary"},{"key":"chicken","url":"assets/chicken-c3786e5b46fb869b.bin","sha":"c3786e5b46fb869b1d4268a4bda21c4748b9a1c42f96e384e2eb452b63f7f760","bytes":2761636,"gzip":true,"crc":4224450949,"group":"models","mime":"model/gltf-binary"},{"key":"diff","url":"assets/diff-63ae5cd186197b40.bin","sha":"63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096","bytes":924532,"gzip":false,"crc":2192631537,"group":"officeMaps","mime":"image/jpeg"},{"key":"nor_gl","url":"assets/nor_gl-dc6b2ed3874d28d5.bin","sha":"dc6b2ed3874d28d59b6e5efae053c9865c2e39cccba2202ff3917c65d2f21c13","bytes":365397,"gzip":true,"crc":4024948230,"group":"officeMaps","mime":"image/jpeg"},{"key":"rough","url":"assets/rough-c788876d80e4d965.bin","sha":"c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e","bytes":963377,"gzip":false,"crc":3180737533,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_diff","url":"assets/floor_diff-7c3ff1164c8dd075.bin","sha":"7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c","bytes":2983667,"gzip":false,"crc":1997378321,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_nor_gl","url":"assets/floor_nor_gl-eff2e4db46bab930.bin","sha":"eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10","bytes":1863576,"gzip":false,"crc":3600792301,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_rough","url":"assets/floor_rough-297eda0d75f2020c.bin","sha":"297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b","bytes":2267559,"gzip":false,"crc":1556393754,"group":"officeMaps","mime":"image/jpeg"},{"key":"city","url":"assets/city-d8c7c0a2eb67ab86.bin","sha":"d8c7c0a2eb67ab86ef331bfed57663355f34d06255bc6f4fa02275d1b8f549e2","bytes":4960946,"gzip":true,"crc":1387007882,"group":"officeMaps","mime":"application/octet-stream"},{"key":"studio","url":"assets/studio-7b7a30dcd452f746.bin","sha":"7b7a30dcd452f746e4d2015724b2b4f5211aa0e78d5b36c93a6f9273b249a9e3","bytes":1180744,"gzip":true,"crc":473811157,"group":"officeMaps","mime":"application/octet-stream"}],"touch":{"key":"touch","url":"assets/touch-2a45a9393013acd0.bin","sha":"2a45a9393013acd0336811156befd7afb34b167efb61aaa780d6013ae7a40e3d","bytes":1395742,"gzip":true,"crc":1731225513},"desktop":{"key":"desktop","url":"assets/desktop-13c05f9a54b1d22d.bin","sha":"13c05f9a54b1d22d5e86be2e92f97328cc4642ae1ca621fedefea4263dd931fe","bytes":1111280,"gzip":true,"crc":4212490903}}
+const assets={"shared":[{"key":"corgi","url":"assets/corgi-19148bf2e06ff2fa.bin","sha":"19148bf2e06ff2fa1e0444f359c7e038cdbd95bb1f4b0e75f3c9e760108aaaf2","bytes":2914183,"gzip":true,"crc":1922840070,"group":"models","mime":"model/gltf-binary"},{"key":"cat","url":"assets/cat-6f6937df1d1e6e3f.bin","sha":"6f6937df1d1e6e3f95c07957b4488e9492fed7783827e6e06dca84fa8e193a94","bytes":3758146,"gzip":true,"crc":3469145918,"group":"models","mime":"model/gltf-binary"},{"key":"chicken","url":"assets/chicken-c3786e5b46fb869b.bin","sha":"c3786e5b46fb869b1d4268a4bda21c4748b9a1c42f96e384e2eb452b63f7f760","bytes":2761636,"gzip":true,"crc":4224450949,"group":"models","mime":"model/gltf-binary"},{"key":"diff","url":"assets/diff-63ae5cd186197b40.bin","sha":"63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096","bytes":924532,"gzip":false,"crc":2192631537,"group":"officeMaps","mime":"image/jpeg"},{"key":"nor_gl","url":"assets/nor_gl-dc6b2ed3874d28d5.bin","sha":"dc6b2ed3874d28d59b6e5efae053c9865c2e39cccba2202ff3917c65d2f21c13","bytes":365397,"gzip":true,"crc":4024948230,"group":"officeMaps","mime":"image/jpeg"},{"key":"rough","url":"assets/rough-c788876d80e4d965.bin","sha":"c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e","bytes":963377,"gzip":false,"crc":3180737533,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_diff","url":"assets/floor_diff-7c3ff1164c8dd075.bin","sha":"7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c","bytes":2983667,"gzip":false,"crc":1997378321,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_nor_gl","url":"assets/floor_nor_gl-eff2e4db46bab930.bin","sha":"eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10","bytes":1863576,"gzip":false,"crc":3600792301,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_rough","url":"assets/floor_rough-297eda0d75f2020c.bin","sha":"297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b","bytes":2267559,"gzip":false,"crc":1556393754,"group":"officeMaps","mime":"image/jpeg"},{"key":"city","url":"assets/city-d8c7c0a2eb67ab86.bin","sha":"d8c7c0a2eb67ab86ef331bfed57663355f34d06255bc6f4fa02275d1b8f549e2","bytes":4960946,"gzip":true,"crc":1387007882,"group":"officeMaps","mime":"application/octet-stream"},{"key":"studio","url":"assets/studio-7b7a30dcd452f746.bin","sha":"7b7a30dcd452f746e4d2015724b2b4f5211aa0e78d5b36c93a6f9273b249a9e3","bytes":1180744,"gzip":true,"crc":473811157,"group":"officeMaps","mime":"application/octet-stream"}],"music":[{"stage":1,"url":"assets/office-df431b2346a1df16.mp3","level":0.24},{"stage":8,"url":"assets/arcade-9d8b76c8e64a8ecf.mp3","level":0.204}],"touch":{"key":"touch","url":"assets/touch-2a45a9393013acd0.bin","sha":"2a45a9393013acd0336811156befd7afb34b167efb61aaa780d6013ae7a40e3d","bytes":1395742,"gzip":true,"crc":1731225513},"desktop":{"key":"desktop","url":"assets/desktop-13c05f9a54b1d22d.bin","sha":"13c05f9a54b1d22d5e86be2e92f97328cc4642ae1ca621fedefea4263dd931fe","bytes":1111280,"gzip":true,"crc":4212490903}}
+// A single media element lives across the loading screen, menu, race and rides.
+function playMusic(tracks){
+ const audio=document.createElement('audio')
+ audio.id='backgroundMusic'
+ audio.preload='none'
+ document.body.append(audio)
+ let index=0,failures=0,context,gain,away=false
+ function allowed(){
+  return !away&&!document.hidden&&!document.body.classList.contains('paused')
+   &&document.getElementById('sound')?.getAttribute('aria-pressed')!=='false'
+ }
+ function volume(){
+  const level=tracks[index].level
+  if(!gain){
+   audio.volume=level
+   // Some touch browsers only allow volume changes through a Web Audio gain.
+   if(Math.abs(audio.volume-level)>.01&&window.AudioContext){
+    try{
+     context=new AudioContext()
+     gain=context.createGain()
+     context.createMediaElementSource(audio).connect(gain).connect(context.destination)
+    }catch{gain=null;context?.close().catch(()=>{});context=null}
+   }
+  }
+  if(gain)gain.gain.value=level
+ }
+ function sync(){
+  if(!allowed()){audio.pause();return}
+  if(failures>=tracks.length)return
+  if(context&&context.state!=='running')context.resume().catch(()=>{})
+  if(audio.paused)audio.play().catch(()=>{}) // Retry on a trusted gesture if autoplay is blocked.
+ }
+ function select(n){
+  index=n%tracks.length
+  volume()
+  audio.src=tracks[index].url
+  sync()
+ }
+ audio.addEventListener('playing',()=>{failures=0})
+ audio.addEventListener('ended',()=>select(index+1))
+ audio.addEventListener('error',()=>{
+  if(++failures<tracks.length)select(index+1)
+ })
+ function unlock(){
+  if(failures>=tracks.length){failures=0;select(index)}
+  else sync()
+ }
+ for(const event of ['pointerdown','touchend','click','keydown']){
+  document.addEventListener(event,unlock,{capture:true,passive:true})
+ }
+ document.addEventListener('visibilitychange',sync)
+ window.addEventListener('pagehide',()=>{away=true;sync()})
+ window.addEventListener('pageshow',()=>{away=false;sync()})
+ const state=new MutationObserver(sync)
+ state.observe(document.body,{attributes:true,attributeFilter:['class']})
+ select(0)
+ return button=>state.observe(button,{attributes:true,attributeFilter:['aria-pressed']})
+}
+
+const bindMusic=playMusic(assets.music)
 const $=id=>document.getElementById(id)
 const byKind={phone:'手机',tablet:'平板',desktop:'电脑'}
 const page=new URL(location.href)
@@ -274,6 +334,7 @@ async function boot(){
  style.textContent=css+'\n#versionChoice{display:none}body.choosing #tools #versionChoice{display:block;appearance:auto;color:#164745;background:#fff8e8;min-height:44px;border-radius:14px;padding:0 6px;font-size:13px;max-width:84px}body.choosing #tools{flex-wrap:wrap;justify-content:flex-end;max-width:52vw} @media(max-height:360px){body.choosing #tools{gap:3px}body.choosing #tools button{padding:0 7px}}'
  document.head.append(style)
  document.body.insertAdjacentHTML('beforeend',kind==='tablet'?markup.replaceAll('手机版','平板版'):markup)
+ bindMusic($('sound'))
  const script=document.createElement('script')
  script.src=blob(js,'text/javascript')
  script.onerror=()=>fail(Error('启动脚本加载失败'))

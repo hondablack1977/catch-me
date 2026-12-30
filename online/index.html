@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>来抓我呀！ · 八站大逃跑</title>
+<meta name="theme-color" content="#fff1d8">
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#fff1d8}
+#launch{position:fixed;inset:0;z-index:999;background:#fff2da;color:#123d43;font:700 16px system-ui,"PingFang SC",sans-serif;overflow:auto;display:flex;align-items:center;isolation:isolate}
+#launch *{box-sizing:border-box}
+#launch img{position:absolute;right:0;top:0;height:100%;width:69%;object-fit:cover;object-position:50% 50%;z-index:-2}
+#launch:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff2da 31%,#fff2dafb 35%,#fff2daca 39%,transparent 46%);z-index:-1}
+#launch main{margin:auto 0;width:41%;padding:2vh 0 3vh max(5vw,env(safe-area-inset-left));max-width:680px}
+#launch header{display:flex;align-items:center;gap:9px;font-size:clamp(12px,1.3vw,19px);color:#106962;letter-spacing:.15em}
+#launch svg{width:1.65em;fill:currentColor}
+#launch h1{margin:.1em 0 .45em;white-space:nowrap;font-weight:1000;letter-spacing:-.06em;line-height:1.32;font-size:min(6.86vw,112px);transform:rotate(-3deg) skewX(-6deg);paint-order:stroke fill;-webkit-text-stroke:.115em #fffdf4;text-shadow:.02em .096em #e8a04c;filter:drop-shadow(0 .065em .065em #70341527)}
+#launch em{font-style:normal;color:#e75320}
+#launch nav{display:flex;gap:3px;background:#eadbc2;border-radius:16px;padding:4px;margin-bottom:clamp(16px,4.3vh,42px)}
+#launch button{flex:1;cursor:pointer;touch-action:manipulation;min-height:44px;color:#76583f;background:none;border:none;border-radius:12px;font:800 clamp(14px,1.18vw,18px) system-ui;padding:0}
+#launch button[aria-pressed=true]{background:#11625e;color:white;box-shadow:0 2px 3px #57340e30}
+#launch .readout{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:clamp(13px,1.33vw,19px)}
+#launch output{font-weight:900;color:#0a6866;font-size:1.22em;font-variant-numeric:tabular-nums}
+#launch .track{height:16px;border-radius:99px;background:#ddceb1;box-shadow:inset 0 2px 2px #50340024;margin:10px 0}
+#launch #meter{background:linear-gradient(#ffd95b,#ffb522);box-shadow:inset 0 -3px #ed9617;height:100%;border-radius:inherit;width:0}
+#launch footer{color:#71563a;font-size:clamp(12px,1.03vw,16px);min-height:1.5em;font-weight:650}
+#launch #retry{background:#ffcf42;width:100%;margin-top:8px;color:#153e43}
+#launch [hidden]{display:none}
+@media(orientation:portrait){
+ #launch{align-items:flex-end;background:#fff2da}
+ #launch img{width:100%;height:52%;object-position:center}
+ #launch:before{background:linear-gradient(0deg,#fff2da 48%,transparent 66%)}
+ #launch main{width:min(86vw,480px);margin:38vh auto auto;padding:0 0 max(2vh,env(safe-area-inset-bottom))}
+ #launch h1{font-size:min(15.8vw,89px);text-align:center}
+ #launch header{justify-content:center}
+ #launch nav{margin-bottom:2vh}
+}
+@media(orientation:landscape) and (max-aspect-ratio: 17/10){
+ #launch img{width:72%;object-fit:cover;object-position:42% 50%}
+ #launch:before{background:linear-gradient(90deg,#fff2da 28%,#fff2dafa 34%,#fff2da9e 39%,transparent 45%)}
+ #launch main{width:39%;padding-left:3vw}
+
+}
+@media(orientation:landscape) and (max-width:900px){
+ #launch main{width:40%;padding-left:max(4vw,env(safe-area-inset-left))}
+ #launch nav{margin-bottom:12px}
+ #launch .track{height:12px;margin:6px 0}
+}
+@media(max-height:340px){#launch h1{margin:.05em 0 .24em}#launch header{display:none}}
+</style></head>
+<body>
+<div id="launch">
+ <img src="assets/cast-2f18666fa8d1.jpg" alt="毛豆、撒旦和草莓" fetchpriority="high">
+ <main>
+  <header><svg viewBox="0 0 40 36" aria-hidden="true"><ellipse cx="6" cy="14" rx="4" ry="6" transform="rotate(-23 6 14)"/><ellipse cx="15" cy="7" rx="4" ry="6"/><ellipse cx="25" cy="7" rx="4" ry="6"/><ellipse cx="34" cy="14" rx="4" ry="6" transform="rotate(23 34 14)"/><path d="M7 29Q6 24 14 17Q20 11 26 17Q34 24 33 29Q32 35 25 33Q20 31 15 33Q8 35 7 29"/></svg>八站大逃跑</header>
+  <h1>来抓<em>我呀！</em></h1>
+  <nav aria-label="选择游戏版本"><button data-kind="phone">手机</button><button data-kind="tablet">平板</button><button data-kind="desktop">电脑</button></nav>
+  <div class="readout"><span id="step" role="status">正在准备追逐</span><output id="value"></output></div>
+  <div class="track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100"><div id="meter"></div></div>
+  <footer id="note">根据设备自动选择，可手动切换</footer>
+  <button id="retry" hidden>重新加载</button>
+  <noscript>请启用 JavaScript 后打开游戏。</noscript>
+ </main>
+</div>
+<script>(()=>{
+'use strict'
+const assets={"shared":[{"key":"corgi","url":"assets/corgi-19148bf2e06ff2fa.bin","sha":"19148bf2e06ff2fa1e0444f359c7e038cdbd95bb1f4b0e75f3c9e760108aaaf2","bytes":2914183,"gzip":true,"crc":1922840070,"group":"models","mime":"model/gltf-binary"},{"key":"cat","url":"assets/cat-6f6937df1d1e6e3f.bin","sha":"6f6937df1d1e6e3f95c07957b4488e9492fed7783827e6e06dca84fa8e193a94","bytes":3758146,"gzip":true,"crc":3469145918,"group":"models","mime":"model/gltf-binary"},{"key":"chicken","url":"assets/chicken-c3786e5b46fb869b.bin","sha":"c3786e5b46fb869b1d4268a4bda21c4748b9a1c42f96e384e2eb452b63f7f760","bytes":2761636,"gzip":true,"crc":4224450949,"group":"models","mime":"model/gltf-binary"},{"key":"diff","url":"assets/diff-63ae5cd186197b40.bin","sha":"63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096","bytes":924532,"gzip":false,"crc":2192631537,"group":"officeMaps","mime":"image/jpeg"},{"key":"nor_gl","url":"assets/nor_gl-dc6b2ed3874d28d5.bin","sha":"dc6b2ed3874d28d59b6e5efae053c9865c2e39cccba2202ff3917c65d2f21c13","bytes":365397,"gzip":true,"crc":4024948230,"group":"officeMaps","mime":"image/jpeg"},{"key":"rough","url":"assets/rough-c788876d80e4d965.bin","sha":"c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e","bytes":963377,"gzip":false,"crc":3180737533,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_diff","url":"assets/floor_diff-7c3ff1164c8dd075.bin","sha":"7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c","bytes":2983667,"gzip":false,"crc":1997378321,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_nor_gl","url":"assets/floor_nor_gl-eff2e4db46bab930.bin","sha":"eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10","bytes":1863576,"gzip":false,"crc":3600792301,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_rough","url":"assets/floor_rough-297eda0d75f2020c.bin","sha":"297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b","bytes":2267559,"gzip":false,"crc":1556393754,"group":"officeMaps","mime":"image/jpeg"},{"key":"city","url":"assets/city-d8c7c0a2eb67ab86.bin","sha":"d8c7c0a2eb67ab86ef331bfed57663355f34d06255bc6f4fa02275d1b8f549e2","bytes":4960946,"gzip":true,"crc":1387007882,"group":"officeMaps","mime":"application/octet-stream"},{"key":"studio","url":"assets/studio-7b7a30dcd452f746.bin","sha":"7b7a30dcd452f746e4d2015724b2b4f5211aa0e78d5b36c93a6f9273b249a9e3","bytes":1180744,"gzip":true,"crc":473811157,"group":"officeMaps","mime":"application/octet-stream"}],"touch":{"key":"touch","url":"assets/touch-9b11e0e5c59e7aab.bin","sha":"9b11e0e5c59e7aaba4d5962798f53da07fbec0a037db8daaf692e65ae007a92f","bytes":1395141,"gzip":true,"crc":2768874991},"desktop":{"key":"desktop","url":"assets/desktop-13c05f9a54b1d22d.bin","sha":"13c05f9a54b1d22d5e86be2e92f97328cc4642ae1ca621fedefea4263dd931fe","bytes":1111280,"gzip":true,"crc":4212490903}}
+const $=id=>document.getElementById(id)
+const byKind={phone:'手机',tablet:'平板',desktop:'电脑'}
+const page=new URL(location.href)
+function detect(){
+ const ua=navigator.userAgent
+ if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>0))return 'tablet'
+ if(/iPhone|iPod|Windows Phone/i.test(ua))return 'phone'
+ if(/Android/i.test(ua))return /Mobile/i.test(ua)?'phone':'tablet'
+ if(/Mobile/i.test(ua)||navigator.userAgentData?.mobile)return 'phone'
+ if(matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0)
+  return Math.min(screen.width,screen.height)>=600?'tablet':'phone'
+ return 'desktop'
+}
+const requested=page.searchParams.get('device')
+const auto=detect(),kind=Object.hasOwn(byKind,requested)?requested:auto
+const touch=kind!=='desktop'
+const code=touch?assets.touch:assets.desktop
+const queue=[code,...assets.shared]
+const total=queue.reduce((n,x)=>n+x.bytes,0)
+let stopped=false,finished=false,cached=0,received=0,db
+const refs=[]
+const info={kind,auto,total,source:'network',cached:0,received:0,steps:[]}
+window.chaseLoad=info
+function change(next){
+ const dst=new URL(location.href)
+ if(next==='auto')dst.searchParams.delete('device')
+ else dst.searchParams.set('device',next)
+ if(dst.href!==location.href)location.replace(dst.href)
+}
+for(const btn of document.querySelectorAll('#launch [data-kind]')){
+ btn.setAttribute('aria-pressed',btn.dataset.kind===kind)
+ btn.onclick=()=>{if(btn.dataset.kind!==kind)change(btn.dataset.kind)}
+}
+function addPicker(){
+ const select=document.createElement('select')
+ select.id='versionChoice';select.setAttribute('aria-label','切换设备版本')
+ for(const [value,text] of Object.entries(byKind))select.add(new Option(text+'版',value))
+ select.value=kind
+ if(requested)select.add(new Option('自动识别 · '+byKind[auto],'auto'))
+ select.onchange=()=>change(select.value)
+ $('tools').prepend(select)
+}
+function display(title,text,fraction,detail){
+ if(stopped||finished)return
+ $('step').textContent=title;$('value').textContent=text
+ const pct=Math.min(100,Math.floor(fraction*100))
+ $('meter').style.width=pct+'%'
+ $('meter').parentNode.setAttribute('aria-valuenow',pct)
+ $('meter').parentNode.setAttribute('aria-valuetext',title+' '+text)
+ $('note').textContent=detail
+}
+function clearURLs(){
+ for(const url of refs.splice(0))URL.revokeObjectURL(url)
+}
+function fail(error){
+ if(finished||stopped)return
+ console.error(error)
+ display('暂时无法开始','',0,error.hint||'请检查网络或浏览器的图形支持，然后重试。')
+ $('retry').hidden=false;$('retry').onclick=()=>location.reload()
+ stopped=true;clearURLs()
+}
+window.chaseFail=fail
+function warning(hint){return Object.assign(new Error(hint),{hint})}
+const stepNames=['','准备贴图与光照','加载三位主角','布置办公区','铺设过山车轨道','布置购物中心','准备首帧画面']
+window.chaseStage=async(n,i=0,count=0)=>{
+ if(stopped)throw Error('cancelled')
+ const title=stepNames[n],label=n+' / 6'
+ if(info.steps.at(-1)?.n!==n)info.steps.push({n,ms:Math.round(performance.now())})
+ const detail=count?'已布置 '+i+' / '+count+' 组场景物件':(touch?'横屏游玩 · 左手控制方向，右手跳跃':'可选单人练习或双人分屏')
+ display(title,label,(n-1+(count?i/count:0))/6,detail)
+ // Yield to the browser between actual milestones, including long mall batches.
+ await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
+}
+window.chaseReady=()=>{
+ if(stopped||finished)return
+ display('准备完成','6 / 6',1,'')
+ finished=true;clearURLs()
+ info.readyMs=Math.round(performance.now())
+ addPicker();$('launch').remove()
+}
+function update(){
+ const done=cached+received
+ info.cached=cached;info.received=received
+ const mb=n=>(n/1e6).toFixed(1)
+ const label=received?(cached?'加载游戏资源':'下载游戏资源'):'读取游戏资源'
+ display(label,Math.floor(done*100/total)+'%',done/total,
+  mb(done)+' / '+mb(total)+' MB'+(cached?' · 已复用 '+mb(cached)+' MB':''))
+}
+// Per-project storage, scoped to the Pages path. Access failure never blocks play.
+function bounded(task,ms=2200){
+ let timer
+ return Promise.race([task,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),ms)})]).catch(()=>null).finally(()=>clearTimeout(timer))
+}
+function store(){
+ return bounded(new Promise((resolve,reject)=>{
+  const path=new URL('.',location.href).pathname.replace(/^\/local-play-[A-Za-z0-9_-]{24}\/$/,'/local-play/')
+  const req=indexedDB.open('chase-assets:'+path,1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('data')
+  req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result)}
+  req.onblocked=()=>reject(Error("blocked")); req.onerror=()=>reject(req.error)
+ }))
+}
+function request(op,key,bytes){
+ if(!db)return Promise.resolve(null)
+ return bounded(new Promise((resolve,reject)=>{
+  const tx=db.transaction('data',op==='get'?'readonly':'readwrite')
+  const bucket=tx.objectStore('data')
+  const q=op==='get'?bucket.get(key):bucket.put(bytes,key)
+  tx.oncomplete=()=>resolve(q.result)
+  tx.onabort=tx.onerror=reject
+ }))
+}
+function prune(){
+ if(!db)return
+ const keep=new Set([...assets.shared,assets.touch,assets.desktop].map(a=>a.sha))
+ try{
+  const bucket=db.transaction('data','readwrite').objectStore('data')
+  bucket.openKeyCursor().onsuccess=e=>{
+   const cursor=e.target.result
+   if(cursor){if(!keep.has(cursor.key))bucket.delete(cursor.key);cursor.continue()}
+  }
+ }catch{}
+}
+const crcTable=Uint32Array.from({length:256},(_,n)=>{
+ for(let i=0;i<8;i++)n=(n&1)?(n>>>1)^0xedb88320:n>>>1
+ return n
+})
+async function valid(asset,buffer){
+ if(!(buffer instanceof ArrayBuffer)||buffer.byteLength!==asset.bytes)return false
+ if(crypto.subtle){
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))
+  return Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')===asset.sha
+ }
+ // Local Wi-Fi over HTTP has no SubtleCrypto. Detect interrupted or damaged files.
+ const bytes=new Uint8Array(buffer)
+ let crc=-1
+ for(let i=0;i<bytes.length;i++)crc=crcTable[(crc^bytes[i])&255]^(crc>>>8)
+ return ((crc^-1)>>>0)===asset.crc
+}
+async function download(a,retry){
+ const ctrl=new AbortController()
+ let n=0,timer
+ function timeout(){clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),30000)}
+ try{
+  timeout()
+  const res=await fetch(a.url,{signal:ctrl.signal,cache:retry?'reload':'default'})
+  if(!res.ok||!res.body)throw Error('HTTP '+res.status)
+  const reader=res.body.getReader(),dest=new Uint8Array(a.bytes)
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   timeout();dest.set(value,n);n+=value.length;received+=value.length
+   update()
+  }
+  if(n!==a.bytes||!await valid(a,dest.buffer))throw Error('资源校验失败')
+  return dest.buffer
+ }catch(e){
+  ctrl.abort();received-=n;update()
+  if(!retry&&!stopped)return download(a,true)
+  throw warning('资源下载中断，请检查网络后重试。已保存的部分可继续复用。')
+ }finally{clearTimeout(timer)}
+}
+async function bytes(a){
+ let data=await request('get',a.sha)
+ if(await valid(a,data)){cached+=a.bytes;update()}
+ else{
+  data=await download(a,false)
+  if(stopped)return
+  await request('put',a.sha,data)
+ }
+ if(!a.gzip)return data
+ const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+ return new Response(stream).arrayBuffer()
+}
+function blob(data,type){
+ const url=URL.createObjectURL(new Blob([data],{type}))
+ refs.push(url);return url
+}
+async function boot(){
+ if(location.protocol==='file:')throw warning('请通过本地试玩工具或网站打开。')
+ if(!window.DecompressionStream)throw warning('请使用支持解压的新版 Safari、Chrome 或 Edge。')
+ update()
+ db=await store()
+ window.models={};window.officeMaps={}
+ let moduleData
+ const tasks=queue.slice()
+ async function worker(){
+  while(!stopped&&tasks.length){
+   const a=tasks.shift(),raw=await bytes(a)
+   if(stopped)return
+   if(a===code)moduleData=raw
+   else if(a.group==='models')window.models[a.key]=raw
+   else window.officeMaps[a.key]=blob(raw,a.mime)
+  }
+ }
+ try{
+  await Promise.all(Array.from({length:4},worker))
+  prune()
+ }finally{db?.close()}
+ info.source=cached===total?'local':cached?'mixed':'network'
+ info.resourceMs=Math.round(performance.now())
+ await window.chaseStage(1)
+ const [css,markup,js]=JSON.parse(new TextDecoder().decode(moduleData))
+ moduleData=null
+ if(touch)document.documentElement.dataset.device=kind
+ document.title='来抓我呀！ · '+byKind[kind]+'版'
+ const style=document.createElement('style')
+ style.textContent=css+'\n#versionChoice{display:none}body.choosing #tools #versionChoice{display:block;appearance:auto;color:#164745;background:#fff8e8;min-height:44px;border-radius:14px;padding:0 6px;font-size:13px;max-width:84px}body.choosing #tools{flex-wrap:wrap;justify-content:flex-end;max-width:52vw} @media(max-height:360px){body.choosing #tools{gap:3px}body.choosing #tools button{padding:0 7px}}'
+ document.head.append(style)
+ document.body.insertAdjacentHTML('beforeend',kind==='tablet'?markup.replaceAll('手机版','平板版'):markup)
+ const script=document.createElement('script')
+ script.src=blob(js,'text/javascript')
+ script.onerror=()=>fail(Error('启动脚本加载失败'))
+ window.addEventListener('error',e=>{if(e.error&&!finished)fail(e.error)})
+ document.body.append(script)
+}
+boot().catch(fail)
+})()
+</script>
+</body></html>

@@ -15,9 +15,7 @@ body{margin:0;background:#fff1d8}
 #launch svg{width:1.65em;fill:currentColor}
 #launch h1{margin:.1em 0 .45em;white-space:nowrap;font-weight:1000;letter-spacing:-.06em;line-height:1.32;font-size:min(6.86vw,112px);transform:rotate(-3deg) skewX(-6deg);paint-order:stroke fill;-webkit-text-stroke:.115em #fffdf4;text-shadow:.02em .096em #e8a04c;filter:drop-shadow(0 .065em .065em #70341527)}
 #launch em{font-style:normal;color:#e75320}
-#launch nav{display:flex;gap:3px;background:#eadbc2;border-radius:16px;padding:4px;margin-bottom:clamp(16px,4.3vh,42px)}
 #launch button{flex:1;cursor:pointer;touch-action:manipulation;min-height:44px;color:#76583f;background:none;border:none;border-radius:12px;font:800 clamp(14px,1.18vw,18px) system-ui;padding:0}
-#launch button[aria-pressed=true]{background:#11625e;color:white;box-shadow:0 2px 3px #57340e30}
 #launch .readout{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:clamp(13px,1.33vw,19px)}
 #launch output{font-weight:900;color:#0a6866;font-size:1.22em;font-variant-numeric:tabular-nums}
 #launch .track{height:16px;border-radius:99px;background:#ddceb1;box-shadow:inset 0 2px 2px #50340024;margin:10px 0}
@@ -32,7 +30,6 @@ body{margin:0;background:#fff1d8}
  #launch main{width:min(86vw,480px);margin:38vh auto auto;padding:0 0 max(2vh,env(safe-area-inset-bottom))}
  #launch h1{font-size:min(15.8vw,89px);text-align:center}
  #launch header{justify-content:center}
- #launch nav{margin-bottom:2vh}
 }
 @media(orientation:landscape) and (max-aspect-ratio: 17/10){
  #launch img{width:72%;object-fit:cover;object-position:42% 50%}
@@ -42,7 +39,6 @@ body{margin:0;background:#fff1d8}
 }
 @media(orientation:landscape) and (max-width:900px){
  #launch main{width:40%;padding-left:max(4vw,env(safe-area-inset-left))}
- #launch nav{margin-bottom:12px}
  #launch .track{height:12px;margin:6px 0}
 }
 @media(max-height:340px){#launch h1{margin:.05em 0 .24em}#launch header{display:none}}
@@ -53,17 +49,16 @@ body{margin:0;background:#fff1d8}
  <main>
   <header><svg viewBox="0 0 40 36" aria-hidden="true"><ellipse cx="6" cy="14" rx="4" ry="6" transform="rotate(-23 6 14)"/><ellipse cx="15" cy="7" rx="4" ry="6"/><ellipse cx="25" cy="7" rx="4" ry="6"/><ellipse cx="34" cy="14" rx="4" ry="6" transform="rotate(23 34 14)"/><path d="M7 29Q6 24 14 17Q20 11 26 17Q34 24 33 29Q32 35 25 33Q20 31 15 33Q8 35 7 29"/></svg>八站大逃跑</header>
   <h1>来抓<em>我呀！</em></h1>
-  <nav aria-label="选择游戏版本"><button data-kind="phone">手机</button><button data-kind="tablet">平板</button><button data-kind="desktop">电脑</button></nav>
   <div class="readout"><span id="step" role="status">正在准备追逐</span><output id="value"></output></div>
   <div class="track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100"><div id="meter"></div></div>
-  <footer id="note">根据设备自动选择，可手动切换</footer>
+  <footer id="note">正在准备游戏</footer>
   <button id="retry" hidden>重新加载</button>
   <noscript>请启用 JavaScript 后打开游戏。</noscript>
  </main>
 </div>
 <script>(()=>{
 'use strict'
-const assets={"shared":[{"key":"corgi","url":"assets/corgi-19148bf2e06ff2fa.bin","sha":"19148bf2e06ff2fa1e0444f359c7e038cdbd95bb1f4b0e75f3c9e760108aaaf2","bytes":2914183,"gzip":true,"crc":1922840070,"group":"models","mime":"model/gltf-binary"},{"key":"cat","url":"assets/cat-6f6937df1d1e6e3f.bin","sha":"6f6937df1d1e6e3f95c07957b4488e9492fed7783827e6e06dca84fa8e193a94","bytes":3758146,"gzip":true,"crc":3469145918,"group":"models","mime":"model/gltf-binary"},{"key":"chicken","url":"assets/chicken-c3786e5b46fb869b.bin","sha":"c3786e5b46fb869b1d4268a4bda21c4748b9a1c42f96e384e2eb452b63f7f760","bytes":2761636,"gzip":true,"crc":4224450949,"group":"models","mime":"model/gltf-binary"},{"key":"diff","url":"assets/diff-63ae5cd186197b40.bin","sha":"63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096","bytes":924532,"gzip":false,"crc":2192631537,"group":"officeMaps","mime":"image/jpeg"},{"key":"nor_gl","url":"assets/nor_gl-dc6b2ed3874d28d5.bin","sha":"dc6b2ed3874d28d59b6e5efae053c9865c2e39cccba2202ff3917c65d2f21c13","bytes":365397,"gzip":true,"crc":4024948230,"group":"officeMaps","mime":"image/jpeg"},{"key":"rough","url":"assets/rough-c788876d80e4d965.bin","sha":"c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e","bytes":963377,"gzip":false,"crc":3180737533,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_diff","url":"assets/floor_diff-7c3ff1164c8dd075.bin","sha":"7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c","bytes":2983667,"gzip":false,"crc":1997378321,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_nor_gl","url":"assets/floor_nor_gl-eff2e4db46bab930.bin","sha":"eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10","bytes":1863576,"gzip":false,"crc":3600792301,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_rough","url":"assets/floor_rough-297eda0d75f2020c.bin","sha":"297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b","bytes":2267559,"gzip":false,"crc":1556393754,"group":"officeMaps","mime":"image/jpeg"},{"key":"city","url":"assets/city-d8c7c0a2eb67ab86.bin","sha":"d8c7c0a2eb67ab86ef331bfed57663355f34d06255bc6f4fa02275d1b8f549e2","bytes":4960946,"gzip":true,"crc":1387007882,"group":"officeMaps","mime":"application/octet-stream"},{"key":"studio","url":"assets/studio-7b7a30dcd452f746.bin","sha":"7b7a30dcd452f746e4d2015724b2b4f5211aa0e78d5b36c93a6f9273b249a9e3","bytes":1180744,"gzip":true,"crc":473811157,"group":"officeMaps","mime":"application/octet-stream"}],"music":[{"stage":1,"url":"assets/office-df431b2346a1df16.mp3","level":0.24},{"stage":8,"url":"assets/arcade-9d8b76c8e64a8ecf.mp3","level":0.204}],"touch":{"key":"touch","url":"assets/touch-2a45a9393013acd0.bin","sha":"2a45a9393013acd0336811156befd7afb34b167efb61aaa780d6013ae7a40e3d","bytes":1395742,"gzip":true,"crc":1731225513},"desktop":{"key":"desktop","url":"assets/desktop-13c05f9a54b1d22d.bin","sha":"13c05f9a54b1d22d5e86be2e92f97328cc4642ae1ca621fedefea4263dd931fe","bytes":1111280,"gzip":true,"crc":4212490903}}
+const assets={"shared":[{"key":"corgi","url":"assets/corgi-19148bf2e06ff2fa.bin","sha":"19148bf2e06ff2fa1e0444f359c7e038cdbd95bb1f4b0e75f3c9e760108aaaf2","bytes":2914183,"gzip":true,"crc":1922840070,"group":"models","mime":"model/gltf-binary"},{"key":"cat","url":"assets/cat-6f6937df1d1e6e3f.bin","sha":"6f6937df1d1e6e3f95c07957b4488e9492fed7783827e6e06dca84fa8e193a94","bytes":3758146,"gzip":true,"crc":3469145918,"group":"models","mime":"model/gltf-binary"},{"key":"chicken","url":"assets/chicken-c3786e5b46fb869b.bin","sha":"c3786e5b46fb869b1d4268a4bda21c4748b9a1c42f96e384e2eb452b63f7f760","bytes":2761636,"gzip":true,"crc":4224450949,"group":"models","mime":"model/gltf-binary"},{"key":"diff","url":"assets/diff-63ae5cd186197b40.bin","sha":"63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096","bytes":924532,"gzip":false,"crc":2192631537,"group":"officeMaps","mime":"image/jpeg"},{"key":"nor_gl","url":"assets/nor_gl-dc6b2ed3874d28d5.bin","sha":"dc6b2ed3874d28d59b6e5efae053c9865c2e39cccba2202ff3917c65d2f21c13","bytes":365397,"gzip":true,"crc":4024948230,"group":"officeMaps","mime":"image/jpeg"},{"key":"rough","url":"assets/rough-c788876d80e4d965.bin","sha":"c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e","bytes":963377,"gzip":false,"crc":3180737533,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_diff","url":"assets/floor_diff-7c3ff1164c8dd075.bin","sha":"7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c","bytes":2983667,"gzip":false,"crc":1997378321,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_nor_gl","url":"assets/floor_nor_gl-eff2e4db46bab930.bin","sha":"eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10","bytes":1863576,"gzip":false,"crc":3600792301,"group":"officeMaps","mime":"image/jpeg"},{"key":"floor_rough","url":"assets/floor_rough-297eda0d75f2020c.bin","sha":"297eda0d75f2020cc541dbf242e1f5fd058053249567f49a4506fc2c5b1a172b","bytes":2267559,"gzip":false,"crc":1556393754,"group":"officeMaps","mime":"image/jpeg"},{"key":"city","url":"assets/city-d8c7c0a2eb67ab86.bin","sha":"d8c7c0a2eb67ab86ef331bfed57663355f34d06255bc6f4fa02275d1b8f549e2","bytes":4960946,"gzip":true,"crc":1387007882,"group":"officeMaps","mime":"application/octet-stream"},{"key":"studio","url":"assets/studio-7b7a30dcd452f746.bin","sha":"7b7a30dcd452f746e4d2015724b2b4f5211aa0e78d5b36c93a6f9273b249a9e3","bytes":1180744,"gzip":true,"crc":473811157,"group":"officeMaps","mime":"application/octet-stream"}],"music":[{"stage":1,"url":"assets/office-df431b2346a1df16.mp3","level":0.24},{"stage":8,"url":"assets/arcade-9d8b76c8e64a8ecf.mp3","level":0.204}],"touch":{"key":"touch","url":"assets/touch-f0d8bf0cf0e81c76.bin","sha":"f0d8bf0cf0e81c76f646e045aff1bec8a686ae9be0420aaa014485ef87772258","bytes":1442094,"gzip":true,"crc":485216624},"desktop":{"key":"desktop","url":"assets/desktop-d3c02efa822a667d.bin","sha":"d3c02efa822a667dcac1c7022fc419300e72101368108c4d3a70488b8cdf3844","bytes":1158114,"gzip":true,"crc":2329369518}}
 // A single media element lives across the loading screen, menu, race and rides.
 function playMusic(tracks){
  const audio=document.createElement('audio')
@@ -147,25 +142,6 @@ let stopped=false,finished=false,cached=0,received=0,db
 const refs=[]
 const info={kind,auto,total,source:'network',cached:0,received:0,steps:[]}
 window.chaseLoad=info
-function change(next){
- const dst=new URL(location.href)
- if(next==='auto')dst.searchParams.delete('device')
- else dst.searchParams.set('device',next)
- if(dst.href!==location.href)location.replace(dst.href)
-}
-for(const btn of document.querySelectorAll('#launch [data-kind]')){
- btn.setAttribute('aria-pressed',btn.dataset.kind===kind)
- btn.onclick=()=>{if(btn.dataset.kind!==kind)change(btn.dataset.kind)}
-}
-function addPicker(){
- const select=document.createElement('select')
- select.id='versionChoice';select.setAttribute('aria-label','切换设备版本')
- for(const [value,text] of Object.entries(byKind))select.add(new Option(text+'版',value))
- select.value=kind
- if(requested)select.add(new Option('自动识别 · '+byKind[auto],'auto'))
- select.onchange=()=>change(select.value)
- $('tools').prepend(select)
-}
 function display(title,text,fraction,detail){
  if(stopped||finished)return
  $('step').textContent=title;$('value').textContent=text
@@ -192,7 +168,7 @@ window.chaseStage=async(n,i=0,count=0)=>{
  if(stopped)throw Error('cancelled')
  const title=stepNames[n],label=n+' / 6'
  if(info.steps.at(-1)?.n!==n)info.steps.push({n,ms:Math.round(performance.now())})
- const detail=count?'已布置 '+i+' / '+count+' 组场景物件':(touch?'横屏游玩 · 左手控制方向，右手跳跃':'可选单人练习或双人分屏')
+ const detail=count?'已布置 '+i+' / '+count+' 组场景物件':(kind==='tablet'?'横屏游玩 · 可选单人练习或双人分屏':touch?'横屏游玩 · 左手控制方向，右手跳跃':'可选单人练习或双人分屏')
  display(title,label,(n-1+(count?i/count:0))/6,detail)
  // Yield to the browser between actual milestones, including long mall batches.
  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
@@ -202,7 +178,7 @@ window.chaseReady=()=>{
  display('准备完成','6 / 6',1,'')
  finished=true;clearURLs()
  info.readyMs=Math.round(performance.now())
- addPicker();$('launch').remove()
+ $('launch').remove()
 }
 function update(){
  const done=cached+received
@@ -331,7 +307,7 @@ async function boot(){
  if(touch)document.documentElement.dataset.device=kind
  document.title='来抓我呀！ · '+byKind[kind]+'版'
  const style=document.createElement('style')
- style.textContent=css+'\n#versionChoice{display:none}body.choosing #tools #versionChoice{display:block;appearance:auto;color:#164745;background:#fff8e8;min-height:44px;border-radius:14px;padding:0 6px;font-size:13px;max-width:84px}body.choosing #tools{flex-wrap:wrap;justify-content:flex-end;max-width:52vw} @media(max-height:360px){body.choosing #tools{gap:3px}body.choosing #tools button{padding:0 7px}}'
+ style.textContent=css
  document.head.append(style)
  document.body.insertAdjacentHTML('beforeend',kind==='tablet'?markup.replaceAll('手机版','平板版'):markup)
  bindMusic($('sound'))

@@ -1,6 +1,6 @@
 # 来抓我呀！ · Catch Me If You Can!
 
-**[在线试玩](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1) · [Play in English](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1&lang=en) · [中文版](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1&lang=zh)**
+**[在线试玩](https://hondablack1977.github.io/catch-me/online/?v=a1a1622888) · [Play in English](https://hondablack1977.github.io/catch-me/online/?v=a1a1622888&lang=en) · [中文版](https://hondablack1977.github.io/catch-me/online/?v=a1a1622888&lang=zh)**
 
 Chase Satan the rooster through eight stages as Edamame the corgi or Strawberry the cat. Play solo or race a friend in local split-screen on a computer or tablet. Get close, face the rooster and press Jump when the orb is fully inside the ring.
 
@@ -32,6 +32,14 @@ Chase Satan the rooster through eight stages as Edamame the corgi or Strawberry 
 ![毛豆在宴会大酒楼迎面飞扑，光球正向撒旦身上的靶心移动](八关精简_v12/实画/3-front/飞扑.jpg)
 
 路上的东西也能左右胜负。迎面撞上固定柜台会停住，带轮子的椅子却能撞飞。撞到行人会减速，角色会从脚边绕过去。端着咖啡的员工可能洒一身，抱着资料的同事则会把纸抛得满天都是。
+
+## 在线版 V13.1 · 损友大作战
+
+双人追逐时，靠近对手按住自己的漂移键，看到脚下冒出金色火花后松手。办公区会飞出文件，酒楼会飞出餐盘，到了运动馆就换成篮球。对方可以闪开，也可以在道具快到时点按漂移，把它打回来。紧跟对手可以借风加速，跳上对手的背可以再弹一次，对方俯身就能躲开。
+
+In local split-screen, hold Drift near your rival and release on gold sparks. Tap Drift just before impact to return a throw. Follow closely to draft, bounce off your rival’s back or duck to evade a bounce.
+
+想看新版画面，可以从海洋馆开始，观察深潜时的水光与鲸背。游戏厅的灯环会映在地面上，乘摩天轮回办公区时还能看到夕照下的江面。
 
 ## 八站追逐，八种换乘
 
@@ -91,7 +99,7 @@ Chase Satan the rooster through eight stages as Edamame the corgi or Strawberry 
 
 ## 开发与验证
 
-当前在线版包含八站换乘入口修正、商场台面跳跃、稳镜和中英双语。电脑端基于 V12.2，触屏端保留长路线。离线单文件和 Mac 封装示例仍为 V12。游戏使用 Three.js 实时渲染。菜单中的 V22 是沿用的玩法版本号。
+当前在线版 V13.1 包含双人互动、抢抓结算修正、八站与八段换乘画质增强、稳镜和中英双语。电脑端基于 V12.2，触屏端保留长路线。离线单文件和 Mac 封装示例仍为 V12。游戏使用 Three.js 实时渲染。
 
 [48 局完整路线测试](八关精简_v12/进度.md)覆盖八个起点、单人、双人及双人换位。测试中刻意不按下抓捕确认键，从开跑到撒旦获胜的中位时长为 **16 分 15 秒**，包含七次换乘。实际游玩没有这个时间限制，第一站就能分出胜负。
 

@@ -19,17 +19,17 @@ def stabilize(js, once, touch):
         'Q W G1 a1 V3 s2 J1 X9 x7 q9 t3 b7 t2 F1 g1 S8 Y9 R1 f0',
         'v1 Q xt S1 B1 J a1 Qt le Dt nt Ae i1 K V c2 V2 X1 W1')
 
-    for error, tick, rate, transit in [
-        (f'{runner}.heading-{heading}', dt, 11, False),
-        ('t.heading-e.heading', 'n', 12, False),
-        ('y.heading-_.heading', delta, 12, True),
+    for error, tick, rate, transit, viewport, actor in [
+        (f'{runner}.heading-{heading}', dt, 11, False, view, runner),
+        ('t.heading-e.heading', 'n', 12, False, 'e', 't'),
+        ('y.heading-_.heading', delta, 12, True, '_', 'y'),
     ]:
         old = f'{wrap}({error})*(1-Math.exp(-{tick}*{rate}))'
-        new = f'followChase({wrap}({error}),{tick})'
+        new = f'followChase({wrap}({error}),{tick},{viewport},{actor})'
         edit(old, f'({ride}?{old}:{new})' if transit else new)
 
     # Office. Keep the wider split-screen FOV on tablets and computers.
-    edit(f'{glance}={jam}*1.08', f'{glance}={jam}*(touchLens?.18:.42)')
+    edit(f'{glance}={jam}*1.08', f'{glance}={jam}*(touchLens?.10:.20)')
     edit(f'{boom}=3.18+{speed}*.071-.8*{jam}', f'{boom}=3.18+{speed}*.071-(touchLens?.24:.48)*{jam}')
     edit(f'3.6*{view}.rush*(1-{zoom})+(O?61:53)+Math.min({speed},12)*.35-16*{zoom}-5*{jam}',
          f'(O?61:touchLens?55:54)+Math.min({speed},12)*(touchLens?.14:.27)'
@@ -66,7 +66,7 @@ def stabilize(js, once, touch):
          f'touchLens?{pitch}*.34-m1({gap}*.022,-.15,.15):{pitch}*.46-m1({gap}*.029,-.19,.19)')
     dip = f'{range_}-(_.dip||0))*(1-Math.exp(-{delta}*7))'
     edit(dip, dip.replace('*7)', '*(touchLens?4.4:5.6))'))
-    edit(f'm1({bend},-.56,.56)*{weight}', f'(touchLens?m1({bend},-.2,.2):m1({bend},-.36,.36))*{weight}')
+    edit(f'm1({bend},-.56,.56)*{weight}', f'(touchLens?m1({bend},-.15,.15):m1({bend},-.21,.21))*{weight}')
     fov = f'{minimum}({absolute}(y.speed)*.37,5)-16*D'
     edit(fov, f'({ride}?{fov}:touchLens?{minimum}({absolute}(y.speed)*.18,2)-8*D:{minimum}({absolute}(y.speed)*.3,4)-12*D)')
 
@@ -78,5 +78,9 @@ def stabilize(js, once, touch):
     ]:
         keep = f'{ride}?1:' if transit else ''
         edit(term, f'({keep}touchLens?.18:.56)*{term}')
-        edit(roll, roll.replace('rotateZ(', f'rotateZ(({keep}touchLens?0:.5)*(') + ')')
+        # Preserve ride banking and the original collision impulse. Reduce steering roll alone.
+        method, terms = roll[:-1].split('(', 1)
+        steering, shock_term = terms.split('+', 1)
+        level = f'touchLens?0:({steering})*.26+({shock_term})*.5'
+        edit(roll, method + '(' + (f'{ride}?({terms}):' if transit else '') + level + ')')
     return js

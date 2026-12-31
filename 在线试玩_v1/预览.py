@@ -74,7 +74,7 @@ def qr(url,tmp):
     <p>结束分享请在终端按 Control + C</p>''',encoding='utf8')
     subprocess.run(['/usr/bin/open',str(q)])
 ip=local_address()
-preferred=56998 if root.name=='本地试听' else 19686
+preferred=56998 if root.name=='本地试听' else 19694
 try: httpd=ThreadingHTTPServer((ip,0 if test else preferred),ReadOnly)
 except OSError: httpd=ThreadingHTTPServer((ip,0),ReadOnly)
 with httpd,tempfile.TemporaryDirectory() as tmp:

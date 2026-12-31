@@ -1,6 +1,6 @@
 # 来抓我呀！ · 在线版
 
-[直接试玩](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1) · [Play in English](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1&lang=en) · [玩法和键位](../README.md)
+[直接试玩](https://hondablack1977.github.io/catch-me/online/?v=a1a1622888) · [Play in English](https://hondablack1977.github.io/catch-me/online/?v=a1a1622888&lang=en) · [玩法和键位](../README.md)
 
 ## 本地运行
 
@@ -9,6 +9,13 @@
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory online
 ```
+
+## V13.1 的源码从哪里看
+
+- [双人互动](friends.mjs)和[场内效果](friends_fx.js)由[双端接入脚本](rivalry.py)安装。单人练习和双人追逐沿用同一套场景。
+- [受光与材质](quality.js)和[角色动作接入](finish.py)共用原有网格和骨骼。[跟随镜头](chase-camera.js)按设备调整转向缓动。
+- [公平判定](fairness.py)读取[共享规则](八关精简源码_v12/fairness.mjs)。本目录下的八关精简源码_v12 只保存与仓库根目录基线不同的参考实现和测试。网页直接使用 pack.py 中校验过的基础版本，再接入这些规则。不要覆盖生成基础程序所用的源文件。
+- [英文互动词库](locales/en/rivalry.json)包含出招、反制与结算称号。
 
 ## 源码与资源
 
@@ -35,6 +42,11 @@ cd ../在线试玩_v1
 python3 pack.py --site-only
 python3 预览.py --test
 node language-catalog-test.mjs
+node phone-turn-test.cjs
+work=$(mktemp -d)
+cp -R ../八关精简源码_v12 "$work/sim"
+cp 八关精简源码_v12/* "$work/sim/"
+node "$work/sim/fairness-test.mjs"
 node language-test.cjs
 node tablet-test.cjs site chromium en-US
 CATCH_LOCALE=en-US node transfer-entries-test.cjs site desktop-en desktop dual

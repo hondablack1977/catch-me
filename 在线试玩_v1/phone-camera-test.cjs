@@ -99,7 +99,7 @@ fs.mkdirSync(out,{recursive:true})
    const base=yaw(),fov=cam.fov
    g.join(r)
    let peak=0,maxStep=0,last=base
-   for(let i=0;i<100;i++){
+   for(let frame=0;frame<100;frame++){
     for(let k=0;k<4;k++)tape.step()
     draw(1/30)
     const a=yaw(),deg=x=>Math.abs(Math.atan2(Math.sin(x),Math.cos(x)))*180/Math.PI

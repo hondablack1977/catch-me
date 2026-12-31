@@ -12,21 +12,22 @@ for(const device of ['phone','tablet','desktop']){
  assert.equal(chaseShot(b,fb,-Math.PI),second)
  for(const fps of [15,20,30,60,90,120]){
  const dt=1/fps
- for(const speed of [-3.95,3.95,-2,2]){
+ for(const travel of [0,3,4,5,6,9])for(const speed of [-3.95,3.95,-2,2]){
+  const memory={},runner={time:0,speed:travel}
   let view=3,target=view,lag=0
   for(let i=0;i<fps*7;i++){
    target=wrap(target+speed*dt)
-   const delta=wrap(target-view),change=follow(delta,dt)
+   const delta=wrap(target-view),change=follow(delta,dt,memory,runner)
    assert(change*speed>=0,'unexpected reversal at '+fps+' fps after '+i+' frames')
    assert(Math.abs(change)<=Math.abs(delta)+1e-10)
    view=wrap(view+change)
    lag=Math.max(lag,Math.abs(wrap(target-view)))
   }
-  for(let i=0;i<fps;i++)view+=follow(wrap(target-view),dt)
+  for(let i=0;i<fps;i++)view+=follow(wrap(target-view),dt,memory,runner)
   assert(lag<.85 && Math.abs(wrap(target-view))<.095)
-  report.push({device,fps,speed,maxLag:deg(lag),afterStop:deg(Math.abs(wrap(target-view)))})
+  report.push({device,fps,travel,speed,maxLag:deg(lag),afterStop:deg(Math.abs(wrap(target-view)))})
  }
- assert.equal(follow(device==="desktop"?.016:.03,dt),0)
+ assert.equal(follow(device==="desktop"?.016:.03,dt,{},{time:0,speed:0}),0)
  }
 }
 console.log(JSON.stringify(report,null,2))

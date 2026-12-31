@@ -93,6 +93,14 @@ for key,doc in [('touch',phone),('desktop',desktop)]:
         from tablet import adapt
         code,skin,markup=adapt(code,skin,markup,once)
     if not audition:code=connect(code,key=='touch',once)
+    from fairness import apply
+    code=apply(code,key=='touch',once)
+    from rivalry import install, guide
+    markup=guide(markup,key=="touch",once)
+    code=install(code,key=="touch",once)
+    from finish import enhance
+    code=enhance(code,key=="touch",once)
+    markup=markup.replace("损友大作战　/　V13","损友大作战　/　V13.1")
     payload=json.dumps([skin,markup,code],ensure_ascii=False,separators=(',',':')).encode()
     manifest[key]=emit(key,payload)
     print(key,sum(i['bytes'] for i in manifest['shared'])+manifest[key]['bytes'],manifest[key]['bytes'])

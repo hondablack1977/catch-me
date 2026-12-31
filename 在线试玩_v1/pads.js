@@ -96,3 +96,33 @@ function makePads({pad,tablet,live,send,tap,canJump}){
   }
  }
 }
+
+// Secondary touches need not synthesize a click. Commit only the captured
+// finger's release; a drag away must not interrupt either player's controls.
+function bindPause(button,clear){
+ let finger=null
+ const inside=e=>{
+  const b=button.getBoundingClientRect()
+  return e.clientX>=b.left&&e.clientX<b.right&&e.clientY>=b.top&&e.clientY<b.bottom
+ }
+ button.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||finger!==null)return
+  e.preventDefault()
+  button.setPointerCapture(e.pointerId)
+  finger=e.pointerId
+ })
+ const cancel=e=>{if(e.pointerId===finger)finger=null}
+ button.addEventListener('pointermove',e=>{if(!inside(e))cancel(e)})
+ for(const type of ['pointercancel','lostpointercapture'])button.addEventListener(type,cancel)
+ button.addEventListener('pointerup',e=>{
+  if(e.pointerId!==finger)return
+  cancel(e)
+  if(inside(e)&&!button.hidden&&button.getClientRects().length)button.click()
+ })
+ button.addEventListener('click',e=>{
+  if(e.isTrusted&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)){
+   e.preventDefault()
+   e.stopImmediatePropagation()
+  }else clear()
+ },true)
+}

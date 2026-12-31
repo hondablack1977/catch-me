@@ -1,11 +1,11 @@
 {
   "name": "chase-eight-offline",
   "private": true,
-  "version": "12.0.0",
+  "version": "12.0.2",
   "scripts": {
     "build": "zsh bundle.zsh",
     "verify": "zsh verify.zsh",
-    "test": "cd ../八关精简源码_v12 && node handling-test.mjs && node rules-test.mjs && node intercept-test.mjs && node recording-test.mjs"
+    "test": "cd ../八关精简源码_v12 && node plea-test.mjs && node handling-test.mjs && node rules-test.mjs && node intercept-test.mjs && node recording-test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.10",

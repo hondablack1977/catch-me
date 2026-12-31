@@ -18,6 +18,7 @@ import {bumpPair,cue} from './contest.mjs'
 import {departure,line,terminus} from './course.mjs'
 import {progress} from './mall-plan.mjs'
 import {track,ridePos,names,titles,rides,distance,terrain} from './tracks.mjs'
+import {roofAt,rise} from './attractions.mjs'
 import {birdStart,populate,stageBird,spawn,dynamics} from './playground.mjs'
 const {max,min,abs,PI,sin,cos}=Math
 function rng(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
@@ -244,7 +245,7 @@ export class Circuit extends Journey{
    if(r.course)active.add(r.course)
    if(this.hop||r.course!==this.track){this.late(r,dt);continue}
    if(!r.flight)r.actual=r.drive(dt).actual
-   else if(r.high){r.high=null;r.floor=terrain(r.course,r.nav)}
+   else if(r.high&&r.high.kind!=='roof'){r.high=null;r.floor=terrain(r.course,r.nav)}
   }
   // A trailing player can still hit stock after the leader boards the cup.
   if(this.runners.some(r=>r.zone==='mall')){
@@ -301,6 +302,15 @@ export class Circuit extends Journey{
     // must not lift a runner back to the top of the pool exit ramp.
     if(t.id===8||t.id===6&&!t.zones[next.i].wet){
      r.floor=terrain(t,t.id===8?r.p:next)
+     r.p.y=max(r.floor,r.p.y)
+    }
+    if(t.id===7&&(next.i===6||r.high?.kind==='roof')){
+     // Keep the same support during the slow shot and the first frame
+     // after a miss. The low route below a high span stays independent.
+     const roof=roofAt(t,next,r.p),base=terrain(t,next)
+     const top=roof?base+rise(roof,next.m):base
+     r.high=roof&&(r.high?.kind==='roof'||r.p.y>=top-.19)?roof:null
+     r.floor=r.high?top:base
      r.p.y=max(r.floor,r.p.y)
     }
     if(!t.zones[r.nav.i].wet)r.flightContact()

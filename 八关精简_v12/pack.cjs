@@ -32,10 +32,11 @@ function patch(s){
  for(const [a,b] of edits){assert.equal(s.split(a).length,2,a);s=s.replace(a,b)}
  return s
 }
-async function build(qa){
+async function build(qa,adapt){
  const worker=await require('./optimize.cjs').worker()
  const plugin={name:'finish',setup(b){
   require('./optimize.cjs').install(b,worker,qa)
+  if(adapt)adapt(b)
   // The archived actor render attempted a stale ground query after the
   // course had been released. Both QA copies skip that unavailable query.
   b.onLoad({filter:/\/actor\.js$/},()=>{
@@ -90,7 +91,8 @@ async function build(qa){
  const inputs=Object.keys(r.metafile.inputs).filter(k=>!k.startsWith('.')&&k!=='<stdin>').sort()
  return {content,inputs}
 }
-;(async()=>{
+module.exports={build}
+if(require.main===module)(async()=>{
  const qa=process.argv.includes('--qa')
  const out=process.env.CHASE_OUT||process.cwd()
  const updated=JSON.parse(load(out,'路线变更.json'))
@@ -108,7 +110,7 @@ async function build(qa){
  }else{
   assert.deepEqual(list.map(l=>l.slice(66)).sort(),Object.keys(hashes).sort())
   fs.writeFileSync(path.join(out,'验证/正式版源文件.sha256'),list.join('\n')+'\n')
-  fs.writeFileSync(path.join(out,'来抓我呀·八关精简版V12.html'),hq.content)
+  fs.writeFileSync(path.join(out,'来抓我呀·八关精简版V12.2.html'),hq.content)
  }
  console.log({qa,files:list.length,high:sha(hq.content)})
 })().catch(e=>{console.error(e);process.exit(1)})

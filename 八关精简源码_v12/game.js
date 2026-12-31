@@ -14,6 +14,7 @@ import {spills} from './spills'
 import {inputs,label} from './controls'
 import {Duo,controls} from './duo.mjs'
 import {employees,frameImpact} from './employees'
+import {makePleas} from './pleas.mjs'
 import {banter,chooseLine,caption,captionText,delivery,makeDeck} from './banter.mjs'
 import {loosePaper} from './loosePaper'
 import {trick} from './performance.mjs'
@@ -62,7 +63,7 @@ const light=new T.DirectionalLight(0xfff6df,1.9)
 light.position.set(2,4,3)
 portrait.add(light)
 portraitCam.position.set(.32,.66,2);portraitCam.lookAt(0,.39,0)
-const reply=makeDeck(),say=makeDeck()
+const reply=makePleas(),say=makeDeck()
 const expressions={
  taunt:[0xa3e1d4,0],flick:[0xffdaa3,1.16],pat:[0xffc4a5,-2.08],
  sing:[0xb5e1ed,-.84],run:[0xffdc93,-.69]
@@ -305,7 +306,7 @@ function end(){
   $('sub').textContent+='\n'+players().map((r,i)=>info(i).name+' '+(game.winners.includes(i)?'命中':r.flight?.result==='late'?'慢一步':'失手 '+(r.misses+Number(!!r.flight&&r.flight.result!=='escaped'))+' 次')).join(' · ')
  }
  if(won){
-  const line=reply('caught',pets()[game.winners?.[0]??0].id)
+  const line=reply(game.station)
   $('plea').textContent=line
   plea=delivery(line)
   $('plea').hidden=false

@@ -90,14 +90,19 @@ function deck(batch,t,path,o,h,now,r,eye,block){
  }
  // Cut only the sections blocking this eye. Geometry and support use the
  // same world positions on bends, for both high and low racers.
+ // A rising board ahead of this runner is ground, not a camera blocker.
+ // The other viewport can still cut the same boards from below.
+ const onRoof=kind==='roof'&&r.nav.i===i&&r.nav.k===k&&
+  (r.high===o||r.p.y>=terrain(t,r.nav)+surface(o,r.nav.m,now)-.19)
  for(let m=deckFrom(o);m<o.end;m+=1){
   const x=padSide(o,m),a=at(m,x)
   if(hypot(a.x-r.p.x,a.z-r.p.z)>34)continue
   const y=surface(o,m,now),top=a.y+y
-  if(top>r.p.y+.57&&block(a,2.69))continue
-  if(r.flight&&hypot(a.x-r.p.x,a.z-r.p.z)<6)continue
+  if(!onRoof&&top>r.p.y+.57&&block(a,2.69))continue
+  if(!onRoof&&r.flight&&hypot(a.x-r.p.x,a.z-r.p.z)<6)continue
   const f=batch.local(a)
-  const slope=Math.atan(surface(o,m+.5,now)-surface(o,m-.5,now))
+  const groundSlope=kind==='roof'?terrain(t,{i,k,m:m+.5})-terrain(t,{i,k,m:m-.5}):0
+  const slope=Math.atan(groundSlope+surface(o,m+.5,now)-surface(o,m-.5,now))
   if(t.id===4){
    if((Math.floor(m)-Math.ceil(deckFrom(o)))%2===0){
     f(3,0,y-.19,0,4.64,.38,3.31,0x45855b)

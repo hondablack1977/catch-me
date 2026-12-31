@@ -1,4 +1,12 @@
 .DS_Store
+__pycache__/
+在线试玩_v1/site/
+在线试玩_v1/验证/
+在线试玩_v1/本地试听/
+在线试玩_v1/*.zip
+触屏版_v1/*版/
+触屏版_v1/验证/
+八关精简_v12/*V12.2.html
 node_modules/
 .probe/
 *.dmg

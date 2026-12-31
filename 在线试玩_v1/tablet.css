@@ -1,0 +1,25 @@
+html:not([data-device=tablet]) .tablet-help{display:none}
+html[data-device=tablet] body.choosing #mode{display:flex!important;gap:4px;margin:0 0 14px}
+html[data-device=tablet] body.choosing #mode button{font-size:clamp(15px,1.65vw,20px);padding:8px 4px}
+html[data-device=tablet] body.choosing .pick[data-pair=true] b{display:inline-block!important}
+html[data-device=tablet] body.choosing:has(#dual[aria-pressed=true]) #prompt{display:block!important;margin:0 0 9px}
+html[data-device=tablet] body.choosing #mode #solo{order:-1}
+#pad.split,#pad2.split{
+ width:50%;right:auto;--key:clamp(50px,5.95vw,78px);--wheel:clamp(108px,12.7vw,174px);
+ --gutter:clamp(4px,1.2vw,20px);--bottom:max(20px,3.4vh,env(safe-area-inset-bottom));
+}
+#pad.split{--right:clamp(60px,6.6vw,96px)}
+#pad2.split{left:50%;--left:clamp(60px,6.6vw,96px)}
+#pad2.split #stick2 span{background:radial-gradient(circle at 46% 24%,#ffe2bd,#fa8354 69%);box-shadow:0 4px #953c1c,0 5px 10px #1735376b}
+#pad2.split #leap2:not(.pressed){background:linear-gradient(135deg,#ffc68b,#ff8050);border-color:#fff2d8;box-shadow:0 4px #ab4624,0 6px 14px #162f3359}
+#pad2.split[data-mode=catch] #leap2:not(.pressed){background:#177b6e;border-color:#fff9d7;box-shadow:0 0 0 5px #ffdb6b}
+#hud:not(.solo) .status{top:var(--top);left:var(--left);font-size:clamp(11px,1.26vw,15px);padding:6px 9px;gap:3px 6px}
+#hud:not(.solo) .two .status{right:var(--right);left:auto}
+body.play:has(#hud:not(.solo)) #tools{top:calc(var(--top) + clamp(67px,7vw,82px))}
+#hud:not(.solo) #shared{left:50%;top:var(--top);right:auto;transform:translateX(-50%);width:32vw}
+#hud:not(.solo) #map{margin:auto;width:clamp(112px,15vw,186px)}
+#hud:not(.solo) #elapsed{font-size:clamp(10px,1.12vw,14px);white-space:nowrap}
+#hud:not(.solo){--portrait-width:clamp(60px,7vw,90px);--portrait-bottom:max(25px,env(safe-area-inset-bottom))}
+#hud:not(.solo) #taunt span{max-width:clamp(114px,14vw,188px);font-size:clamp(11px,1.2vw,15px);padding:4px 6px}
+#hud:not(.solo) .cue,#hud:not(.solo) .focus .cue{font-size:clamp(12px,1.3vw,17px);bottom:calc(3.4vh + clamp(123px,15vw,198px));max-width:39vw;padding:6px 10px}
+#hud:not(.solo) .timer{bottom:calc(3.4vh + clamp(112px,14vw,185px));width:29vw}

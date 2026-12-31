@@ -1,6 +1,6 @@
 import {registerRoad,roadBlock,roadMove,roadContact} from './road-contact.mjs'
 import {passFeet,separateLoose,landFeet} from './footwork.mjs'
-import {dishStep,install,stepScenes,highRoad,lateral,precision,rally} from './attractions.mjs'
+import {dishStep,install,stepScenes,highRoad,roofAt,rise,lateral,precision,rally} from './attractions.mjs'
 import {arcadeFloor,setupHall,playGame,discs,birdGame} from './midway-games.mjs'
 import {diningNav,diningProgress,diningTurn,skim,freePoint,overlap} from './aisle.mjs'
 import {setTables,tableStep,cutProgress} from './tabletop.mjs'
@@ -190,6 +190,8 @@ export function stageBird(g,t,p){
  const v=water(t,p)
  if(q.wet)return diveBird(g,q,p)
  p.y=floor(t,p,3)
+ const roof=roofAt(t,p,p)
+ if(roof)p.y+=rise(roof,p.m)
  for(const a of route.pins){
   if(a.removed)continue
   const d=p.m-a.m
@@ -244,7 +246,7 @@ function stunt(g,r,t,n,q,a){
  if(id===7&&i===4&&ok)r.latch=true
  if(id===7&&i===5&&!a.j){
   ok=!!r.latch&&abs(side(r.p,a))<1.75&&(n.k?duck:r.speed>5)
-  if(ok){r.ramp=true;t.wall=g.time;r.boost=1.7;say='景片倒下，冲上屋顶！'}else say='背梯绕行'
+  if(ok){r.ramp=true;t.wall=g.time;r.boost=1.7;say='景片倒下，冲上屋顶！'}else say='没撞开景片，前方仍可上坡'
  }
  if(id===8)({ok,say}=playGame(g,r,n,a,ok))
  if(id===3&&i===9&&r.handling.id==='corgi'&&!t.cloth){

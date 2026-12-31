@@ -1,4 +1,8 @@
-# 来抓我呀！
+# 来抓我呀！ · Catch Me If You Can!
+
+**[在线试玩](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1) · [Play in English](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1&lang=en) · [中文版](https://hondablack1977.github.io/catch-me/online/?v=d8435aefe1&lang=zh)**
+
+Chase Satan the rooster through eight stages as Edamame the corgi or Strawberry the cat. Play solo or race a friend in local split-screen on a computer or tablet. Get close, face the rooster and press Jump when the orb is fully inside the ring.
 
 **一只柯基，一只猫，一只跑两步就要回头嘲笑你的公鸡。**
 
@@ -67,7 +71,8 @@
 
 ## 开始游戏
 
-- **网页版** · 下载[单文件 HTML](八关精简_v12/来抓我呀·八关精简版V12.html) 到电脑（在文件页选择 Download raw file），用桌面版 Chrome 打开。无需安装依赖或启动服务器。
+- **在线版** · 选角页右上角可切换中文和 English。电脑和横屏平板支持同机双人，手机为横屏单人。触屏用左手摇杆移动，右手跳跃、漂移和俯身。水下按钮切换为上浮、推进和下潜。
+- **离线版 V12** · 下载[单文件 HTML](八关精简_v12/来抓我呀·八关精简版V12.html) 到电脑（在文件页选择 Download raw file），用桌面版 Chrome 打开。无需安装依赖或启动服务器。
 - **Mac 版** · 仓库内提供封装源码，DMG 需自行生成。 适用于 Apple 芯片、macOS 13 及以上。打开 DMG，把游戏拖进“应用程序”。当前版本使用本地签名，未经 Apple 公证，系统可能提示无法验证开发者。详见[安装与实测](Mac安装版_V12/README.md)。
 
 单人练习可选毛豆或草莓，均用 1P 键位。双人追逐默认 1P 毛豆、2P 草莓，也可以交换角色。选好起点后，点击 **开始抓捕**。
@@ -86,8 +91,8 @@
 
 ## 开发与验证
 
-当前单机版为 **八关精简版 V12**，使用 Three.js 实时渲染，Mac 版用 Electron 封装同一份离线游戏。菜单中的 V22 是沿用的玩法版本号。
+当前在线版包含八站换乘入口修正、商场台面跳跃、稳镜和中英双语。电脑端基于 V12.2，触屏端保留长路线。离线单文件和 Mac 封装示例仍为 V12。游戏使用 Three.js 实时渲染。菜单中的 V22 是沿用的玩法版本号。
 
 [48 局完整路线测试](八关精简_v12/进度.md)覆盖八个起点、单人、双人及双人换位。测试中刻意不按下抓捕确认键，从开跑到撒旦获胜的中位时长为 **16 分 15 秒**，包含七次换乘。实际游玩没有这个时间限制，第一站就能分出胜负。
 
-[玩法源码](八关精简源码_v12/) · [渲染与本地构建](八关精简_v12/README.md) · [实机图集](八关精简_v12/实画/)
+[在线版源码与复现步骤](在线试玩_v1/README.md) · [多语言资源](在线试玩_v1/locales/) · [玩法源码](八关精简源码_v12/) · [渲染与本地构建](八关精简_v12/README.md) · [实机图集](八关精简_v12/实画/)

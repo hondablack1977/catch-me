@@ -6,7 +6,7 @@ export CHASE_OUT="$(mktemp -d "${TMPDIR:-/tmp}/chase-v12.XXXXXXXX")"
 trap 'rm -rf -- "$CHASE_OUT"' EXIT
 zsh bundle.zsh
 (cd "$CHASE_OUT" && shasum -a 256 -c "$OLDPWD/验证/版本.sha256")
-for item in 来抓我呀·八关精简版V12.html 路线变更.json 验证/正式版源文件.sha256;do
+for item in 路线变更.json 验证/正式版源文件.sha256;do
   cmp "$item" "$CHASE_OUT/$item"
   print "一致  $item"
 done

@@ -1,0 +1,27 @@
+<div id="pad" hidden>
+ <div id="stick" role="group" aria-label="方向摇杆，上推前进，下拉倒车，左右转向">
+  <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="m51 19 9-7 9 7M51 101l9 7 9-7M19 51l-7 9 7 9M101 51l7 9-7 9"/>
+   <circle cx="60" cy="60" r="34" stroke-width="1" opacity=".45"/>
+  </svg>
+  <span></span>
+ </div>
+ <button id="slide" data-key="4" aria-label="按住漂移，松手加速">
+  <svg viewBox="0 0 32 28"><path d="M3 25c5-11 19-5 21-13S10 12 15 4m-4 22c5-6 15-4 18-11M7 4h9v8"/></svg><span>漂移</span>
+ </button>
+ <button id="low" data-key="6" aria-label="按住俯身">
+  <svg viewBox="0 0 32 28"><path d="M4 5h24M7 12l9 7 9-7M7 19l9 7 9-7"/></svg><span>俯身</span>
+ </button>
+ <button id="leap" data-key="5" aria-label="跳跃、飞扑或确认抓捕">
+  <svg viewBox="0 0 32 28"><path d="M16 23V3M6 13 16 3l10 10M6 25h20"/></svg><span>跳跃</span>
+ </button>
+</div>
+<dialog id="guide" aria-label="触控说明">
+ <h2>怎么抓住撒旦？</h2>
+ <div><b>方向</b>左手上推前进，下拉刹车或倒车，斜推转向。</div>
+ <div><b>漂移</b>转弯时按住，出弯松手加速。</div>
+ <div><b>跳跃</b>点按跳过障碍。贴近并对准撒旦会自动飞扑。等光球完全进圈，点「抓住」。</div>
+ <div><b>俯身</b>按住钻桌底。水下用上浮、下潜和推进。</div>
+ <button id="understood">知道了</button>
+</dialog>
+<div id="rotate"><svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="24" width="76" height="43" rx="8"/><path d="M78 41v9M20 12Q46-3 69 13M57 14l13-1-4-11"/></svg><b>横过来，开追！</b><span>请将设备转为横屏</span></div>

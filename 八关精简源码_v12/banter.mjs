@@ -2,25 +2,8 @@ import {stations,rideLines,seaHits} from './station-lines.mjs'
 import {beat,trick} from './performance.mjs'
 import {smooth} from './pounce.mjs'
 
-// Office reactions and the independent victory pleas. Each | is an intentional line break. The pet name is filled in at display time.
+// Office reactions. Each | is an intentional line break. The pet name is filled in at display time.
 export const lines={
- caught:[
-  '我喜欢红烧的，|别把我做成辣子鸡！',
-  '先说好，|葱姜蒜算工伤！',
-  '你先把锅放下，|我给你磕一个！',
-  '说好抓到就赢，|没说赢了就炖啊！',
-  '我刚才喊的是加油，|不是加香油！',
-  '等一下！|我还没腌入味呢！',
-  '你看我这一身毛，|掸灰可好使了！',
-  '别拔了！|那是我最后的刘海！',
-  '那个……能不能|把我改成素鸡？',
-  '我再也不放屁了！|真的，憋回去了！',
-  '给我留只翅膀，|我还得打卡呢！',
-  '放我一马，|我明早叫你起床！',
-  '我认输！|你怎么还在切葱？',
-  '别叫外卖了，|我自己送上门了！',
-  '我有个好主意，|咱们去吃鱼吧！'
- ],
  flick:[
   '工牌刷了吗，|就往里冲？',
   '摄像头拍着呢，|装忙也没用！',

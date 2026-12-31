@@ -11,4 +11,4 @@ JS
 node pack.cjs
 node pack.cjs --qa
 cd "$CHASE_OUT"
-shasum -a 256 来抓我呀·八关精简版V12.html .probe/high.html > 验证/版本.sha256
+shasum -a 256 来抓我呀·八关精简版V12.2.html .probe/high.html > 验证/版本.sha256

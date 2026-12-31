@@ -71,6 +71,15 @@ export function padHint(r,key){
  }
  return ''
 }
+// An exposed ramp is walkable whichever way the preceding gate was played.
+// Match the 4.52 m boards and their curved centre line in attractions.js.
+const onDeck=(o,m,x)=>abs(x-padSide(o,m))<(o.kind==='roof'?2.26:2.27)
+export function roofAt(t,n,p){
+ if(t.id!==7||n.i!==6)return null
+ const path=t.zones[n.i].paths[n.k],o=path.pads?.[0]
+ if(o?.kind!=='roof'||n.m<o.m||n.m>o.end)return null
+ return onDeck(o,n.m,sideAt(p,path.point(n.m)))?o:null
+}
 export function highRoad(t,r,dt){
  const n=r.nav,path=t.zones[n.i].paths[n.k],p=r.p
  const base=terrain(t,n),x=sideAt(p,path.point(n.m))
@@ -88,7 +97,7 @@ export function highRoad(t,r,dt){
  for(const o of path.pads||[]){
   const u=n.m-o.m
   if(u<0||n.m>o.end||n.aisle||n.rejoining)continue
-  const under=abs(x-padSide(o,n.m))<2.27
+  const under=onDeck(o,n.m,x)
   if(!o.used.has(r.slot)&&u<1.4&&r.speed>1){
    o.used.add(r.slot)
    const other=o.owner!=null&&o.owner!==r.slot||fromLeader(t,r,o)
@@ -111,18 +120,22 @@ export function highRoad(t,r,dt){
   if(!under||n.m<deckFrom(o))continue
   const height=surface(o,n.m,r.time),top=base+height
   const roof=o.kind==='roof'
-  const climb=roof&&r.ramp&&u<1.3&&r.grounded
-  if(roof&&!r.ramp)continue
-  if(old!==o&&!climb&&!(p.y>=top-.19&&p.y+max(0,-r.vy*dt)>=top-.12&&r.vy<=0))continue
-  if(old!==o&&!climb&&p.y>top+.04)continue
+  // Step onto either lip and catch a landing from above. Never lift a
+  // runner from a lower lane through metres of decking at mid-span.
+  if(old!==o){
+   if(p.y<top-.19||p.y>top+.04||r.vy>0)continue
+   if(!roof&&p.y+max(0,-r.vy*dt)<top-.12)continue
+  }
   if(old===o&&!r.grounded&&r.vy>0)continue
   if(!o.paid.has(r.slot)){
    o.paid.add(r.slot);log(r,'land',o.kind)
-   r.boost=max(r.boost,1.41)
-   r.laneUntil=r.time+(roof?5.25:2.85)
+   if(!roof||r.ramp){
+    r.boost=max(r.boost,1.41)
+    r.laneUntil=r.time+(roof?5.25:2.85)
+   }
   }
   r.high=o;r.floor=top;p.y=top;r.grounded=true;r.vy=0
-  if(r.time<r.laneUntil&&r.keys.has('KeyW')&&!r.keys.has('KeyS')&&!r.bump&&r.speed>4&&!r.low&&!(r.safeUntil>r.time)){
+  if((!roof||r.ramp)&&r.time<r.laneUntil&&r.keys.has('KeyW')&&!r.keys.has('KeyS')&&!r.bump&&r.speed>4&&!r.low&&!(r.safeUntil>r.time)){
    r.speed=max(r.speed,t.id===6&&abs(r.steer)>.34?11.35:r.counterEnd>r.time?15.55:t.id===3||t.id===6?15.1:14.45)
   }
  }
